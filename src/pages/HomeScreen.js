@@ -1,46 +1,28 @@
 import React from "react";
 import {
   SafeAreaView,
-  View,
-  StyleSheet,
   StatusBar,
+  StyleSheet,
   ScrollView,
+  useWindowDimensions,
 } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import HomeHeader from "../components/HomeScreenComponents/HomeHeader";
-import InjuryQuestionCard from "../components/HomeScreenComponents/InjuryQuestionCard";
-import BottomNote from "../components/HomeScreenComponents/BottomNote";
+import AssociationDetails from "../components/AssociationDetails";
 
 export default function HomeScreen() {
-  const navigation = useNavigation();
-
-  const handleInjuredPress = () => {
-    console.log("Oui, quelqu’un est blessé");
-  };
-
-  const handleNoInjuredPress = () => {
-    navigation.navigate("SecondScreen");
-    
-  };
+  const { width } = useWindowDimensions();
+  const isMobile = width < 768;
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="dark-content" backgroundColor="#F3F4FA" />
-
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[
+          styles.scrollContent,
+          isMobile && styles.scrollContentMobile,
+        ]}
         showsVerticalScrollIndicator={false}
       >
-        <HomeHeader />
-
-        <View style={styles.cardWrap}>
-          <InjuryQuestionCard
-            onInjuredPress={handleInjuredPress}
-            onNoInjuredPress={handleNoInjuredPress}
-          />
-        </View>
-
-        <BottomNote />
+        <AssociationDetails />
       </ScrollView>
     </SafeAreaView>
   );
@@ -54,12 +36,12 @@ const styles = StyleSheet.create({
 
   scrollContent: {
     flexGrow: 1,
-    paddingHorizontal: 22,
-    paddingTop: 10,
-    paddingBottom: 20,
+    paddingVertical: 28,
+    paddingHorizontal: 20,
   },
 
-  cardWrap: {
-    marginTop: 6,
+  scrollContentMobile: {
+    paddingVertical: 18,
+    paddingHorizontal: 12,
   },
 });
